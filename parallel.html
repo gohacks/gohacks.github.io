@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parallel — Goroutine pool | Gohacks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="index.html" class="back-link">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Back to Gohacks
+  </a>
+
+  <header>
+    <div class="org-badge">Gohacks</div>
+    <h1>Parallel</h1>
+    <p class="subtitle">A Go library for managing concurrent execution with a goroutine pool. Control concurrency, limit goroutines, and keep your code simple.</p>
+
+    <div class="hero-cta hero-cta-alt">
+      <p>Add to your Go project:</p>
+      <div class="code-block">
+        <pre><code>go get github.com/gohacks/parallel</code></pre>
+        <button class="copy-btn" data-copy="go get github.com/gohacks/parallel" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Why Parallel?</h2>
+    <p>Running too many goroutines at once can exhaust resources. Parallel gives you a simple pool with a configurable concurrency limit — add tasks, and the library manages the rest.</p>
+    <div class="features">
+      <div class="feature">
+        <strong>Semaphore-based</strong>
+        <span>— Uses channels to limit concurrent goroutines. No external dependencies.</span>
+      </div>
+      <div class="feature">
+        <strong>Simple API</strong>
+        <span>— <code>New()</code>, <code>Run()</code>, <code>Wait()</code>. That's it.</span>
+      </div>
+      <div class="feature">
+        <strong>Error handling</strong>
+        <span>— Optional cancel-on-error. Collect errors with <code>parallel.Errors()</code>.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Installation</h2>
+    <p>Add to your Go module:</p>
+    <div class="code-block">
+      <pre><code>go get github.com/gohacks/parallel</code></pre>
+      <button class="copy-btn" data-copy="go get github.com/gohacks/parallel" type="button">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Copy</span>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Usage</h2>
+    <div class="code-block">
+      <pre><code>pool := parallel.New(context.Background(), 3, false)
+for i := 1; i <= 10; i++ {
+    pool.Run(func() { yourFunction(yourParams) })
+}
+pool.Wait()</code></pre>
+      <button class="copy-btn" data-copy="pool := parallel.New(context.Background(), 3, false)
+for i := 1; i <= 10; i++ {
+    pool.Run(func() { yourFunction(yourParams) })
+}
+pool.Wait()" type="button">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Copy</span>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <h2>API</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Function</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cmd-cell" data-copy="parallel.New(ctx, maxGoroutines, cancelOnError)"><code>New(ctx, max, cancelOnError)</code><span class="copy-icon">📋</span></td>
+          <td>Creates a pool with max concurrent goroutines</td>
+        </tr>
+        <tr>
+          <td class="cmd-cell" data-copy="pool.Run(task)"><code>pool.Run(task)</code><span class="copy-icon">📋</span></td>
+          <td>Adds a task to the pool</td>
+        </tr>
+        <tr>
+          <td class="cmd-cell" data-copy="pool.Wait()"><code>pool.Wait()</code><span class="copy-icon">📋</span></td>
+          <td>Waits for all tasks to complete</td>
+        </tr>
+        <tr>
+          <td class="cmd-cell" data-copy="parallel.Errors()"><code>parallel.Errors()</code><span class="copy-icon">📋</span></td>
+          <td>Returns errors collected from tasks</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="footer-links">
+    <a href="index.html">← Back to Gohacks</a>
+    <a href="https://github.com/gohacks/parallel">Parallel on GitHub</a>
+  </div>
+
+  <script>
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      }
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        if (await copyToClipboard(text)) {
+          const span = btn.querySelector('span');
+          span.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            span.textContent = 'Copy';
+            btn.classList.remove('copied');
+          }, 1500);
+        }
+      });
+    });
+
+    document.querySelectorAll('.cmd-cell').forEach(cell => {
+      cell.addEventListener('click', async () => {
+        const text = cell.dataset.copy;
+        if (await copyToClipboard(text)) {
+          cell.classList.add('copied');
+          const icon = cell.querySelector('.copy-icon');
+          icon.textContent = '✓';
+          setTimeout(() => {
+            cell.classList.remove('copied');
+            icon.textContent = '📋';
+          }, 800);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

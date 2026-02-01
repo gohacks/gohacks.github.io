@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gom — Go Manager | Gohacks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="index.html" class="back-link">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Back to Gohacks
+  </a>
+
+  <header>
+    <div class="org-badge">Gohacks</div>
+    <h1>Gom</h1>
+    <p class="subtitle">Go Manager — SDKMAN-style version manager. Zero dependencies on Go itself. Works on any Linux or macOS.</p>
+
+    <div class="hero-cta">
+      <p>Install with one command:</p>
+      <div class="code-block">
+        <pre><code>curl -sSL https://raw.githubusercontent.com/gohacks/gom/main/install.sh | bash</code></pre>
+        <button class="copy-btn" data-copy="curl -sSL https://raw.githubusercontent.com/gohacks/gom/main/install.sh | bash" type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Why Gom?</h2>
+    <p>Gom lets you install, switch, and manage multiple Go versions without touching system packages. Inspired by SDKMAN, built in pure Bash.</p>
+    <div class="features">
+      <div class="feature">
+        <strong>No Go required</strong>
+        <span>— Install Gom on a fresh machine; it fetches Go for you.</span>
+      </div>
+      <div class="feature">
+        <strong>Per-project versions</strong>
+        <span>— Use <code>gom use 1.23</code> in one terminal, <code>gom use 1.24</code> in another.</span>
+      </div>
+      <div class="feature">
+        <strong>Uses go.dev</strong>
+        <span>— Fetches releases directly from the official Go download page.</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Installation</h2>
+    <p>Remote install (recommended):</p>
+    <div class="code-block">
+      <pre><code>curl -sSL https://raw.githubusercontent.com/gohacks/gom/main/install.sh | bash</code></pre>
+      <button class="copy-btn" data-copy="curl -sSL https://raw.githubusercontent.com/gohacks/gom/main/install.sh | bash" type="button">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Copy</span>
+      </button>
+    </div>
+    <p>Or from the project folder:</p>
+    <div class="code-block">
+      <pre><code>bash install.sh</code></pre>
+      <button class="copy-btn" data-copy="bash install.sh" type="button">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span>Copy</span>
+      </button>
+    </div>
+    <p>The script automatically configures your PATH in <code>.bashrc</code> and <code>.zshrc</code>.</p>
+  </section>
+
+  <section>
+    <h2>Commands</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Command</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cmd-cell" data-copy="gom list"><code>gom list</code><span class="copy-icon">📋</span></td>
+          <td>List available versions from go.dev</td>
+        </tr>
+        <tr>
+          <td class="cmd-cell" data-copy="gom list installed"><code>gom list installed</code><span class="copy-icon">📋</span></td>
+          <td>List installed versions</td>
+        </tr>
+        <tr>
+          <td class="cmd-cell" data-copy="gom install latest"><code>gom install latest</code><span class="copy-icon">📋</span></td>
+          <td>Install latest stable version</td>
+        </tr>
+        <tr>
+          <td class="cmd-cell" data-copy="gom install 1.24"><code>gom install 1.24</code><span class="copy-icon">📋</span></td>
+          <td>Install specific version (e.g. Go 1.24.x)</td>
+        </tr>
+        <tr>
+          <td class="cmd-cell" data-copy="gom use latest"><code>gom use latest</code><span class="copy-icon">📋</span></td>
+          <td>Set latest installed as default</td>
+        </tr>
+        <tr>
+          <td class="cmd-cell" data-copy="gom use 1.24"><code>gom use 1.24</code><span class="copy-icon">📋</span></td>
+          <td>Set default version</td>
+        </tr>
+        <tr>
+          <td class="cmd-cell" data-copy="gom current"><code>gom current</code><span class="copy-icon">📋</span></td>
+          <td>Show current default version</td>
+        </tr>
+        <tr>
+          <td class="cmd-cell" data-copy="gom init"><code>gom init</code><span class="copy-icon">📋</span></td>
+          <td>Generate command to add to PATH</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Structure</h2>
+    <ul>
+      <li><code>~/.gom/versions/</code> — Installed versions (go1.24.12, go1.23.5, ...)</li>
+      <li><code>~/.gom/current</code> — Symlink to default version</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Platforms</h2>
+    <ul>
+      <li>Linux (amd64, arm64, 386, armv6l)</li>
+      <li>macOS (amd64, arm64)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Dependencies</h2>
+    <ul>
+      <li><code>curl</code> — Download</li>
+      <li><code>tar</code> — Extraction</li>
+      <li><code>jq</code> (optional) — JSON parsing (fallback with grep/sed)</li>
+    </ul>
+  </section>
+
+  <div class="footer-links">
+    <a href="index.html">← Back to Gohacks</a>
+    <a href="https://github.com/gohacks/gom">Gom on GitHub</a>
+  </div>
+
+  <script>
+    async function copyToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      }
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.copy;
+        if (await copyToClipboard(text)) {
+          const span = btn.querySelector('span');
+          span.textContent = 'Copied!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            span.textContent = 'Copy';
+            btn.classList.remove('copied');
+          }, 1500);
+        }
+      });
+    });
+
+    document.querySelectorAll('.cmd-cell').forEach(cell => {
+      cell.addEventListener('click', async () => {
+        const text = cell.dataset.copy;
+        if (await copyToClipboard(text)) {
+          cell.classList.add('copied');
+          const icon = cell.querySelector('.copy-icon');
+          icon.textContent = '✓';
+          setTimeout(() => {
+            cell.classList.remove('copied');
+            icon.textContent = '📋';
+          }, 800);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
